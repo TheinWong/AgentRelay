@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.jpg" alt="AgentRelay — Pass the Baton Between AI Coding Agents" width="100%" />
+
 # AgentRelay
 
 **Pass the baton between Codex, Antigravity, Claude Code & Cursor — zero file collisions, zero port fights, zero lost context.**

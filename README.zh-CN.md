@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.jpg" alt="AgentRelay · 智体接力" width="100%" />
+
 # AgentRelay · 智体接力
 
 **让 Codex、Antigravity、Claude Code、Cursor 无缝并行与跨额度接力 —— 零文件冲突、零端口打架、零上下文丢失。**
