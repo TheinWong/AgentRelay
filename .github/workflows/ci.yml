@@ -1,0 +1,31 @@
+name: AgentRelay CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Report branch agent prefix
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: python3 -B scripts/relay.py report-branch
+
+      - name: Syntax check & run isolated tests
+        run: |
+          python3 -m py_compile scripts/relay.py tests/test_relay.py
+          python3 -B tests/test_relay.py

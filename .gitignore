@@ -1,0 +1,5 @@
+.agent-state/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

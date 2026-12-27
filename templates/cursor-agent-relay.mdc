@@ -1,0 +1,14 @@
+---
+description: AgentRelay multi-agent Git worktree & handoff rules for Cursor
+globs:
+alwaysApply: true
+---
+
+# AgentRelay Rules (Cursor Entrypoint)
+
+The single source of truth for collaboration rules is `AGENTS.md` and `docs/COLLABORATION.md` on the latest `origin/main`.
+
+1. **Protect the main directory**: Never edit business files directly in the main repository checkout; inspect `git status -sb`, `git worktree list`, and `git show origin/main:AGENTS.md` first.
+2. **One task, one worktree**: Start new tasks via `python3 tools/relay.py start cursor <task>`. For cross-agent handoffs, reuse the exact branch and worktree from the Handoff Card.
+3. **Collision-free preview ports**: Pick an isolated port via `python3 tools/relay.py port <task>` and stop only the processes you launched when finished.
+4. **Gated delivery**: Stop at local verification by default. Only commit, push, open PRs, merge, or deploy when explicitly authorized by the user.

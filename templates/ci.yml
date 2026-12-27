@@ -1,0 +1,32 @@
+name: Project CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Report branch developer type
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: python3 -B tools/relay.py report-branch
+
+      - name: Run isolated offline checks
+        run: |
+          # Replace with your project's real offline test & lint commands.
+          python3 -m py_compile tools/relay.py
+          echo "Configure your project's test command in .github/workflows/ci.yml"
